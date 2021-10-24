@@ -126,11 +126,18 @@ Access Token과 Refresh Token을 JWT로 변환하여 제공하며, 인증이 필
 
 ``` txt
 POST https://api.itcode.dev/oauth2/api/login/{:platform}
+
+{
+    "code": {:code},
+    "state": {:state}
+}
 ```
 
 |  parameter  | type  |   data   | required |     description      |
 | :---------: | :---: | :------: | :------: | :------------------: |
 | {:platform} | path  | `String` |    Y     | 플랫폼 (소문자 표기) |
+| {:code} | body  | `String` |    Y     | 접근 코드 |
+| {:state} | body  | `String` |    Y     | 고유 상태값 |
 
 #### 응답
 
